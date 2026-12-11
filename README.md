@@ -53,13 +53,40 @@ Las vistas incluidas son:
 7. Selección de una ubicación en el mapa.
 8. Categorías personalizadas y diálogo para crear una categoría.
 
+## Tarea 5 - Gestión de movimientos
+
+- El formulario permite registrar ingresos y gastos, consultar movimientos existentes, editar sus datos y eliminarlos.
+- La búsqueda filtra por nota y muestra la fecha y el monto de cada coincidencia. Una búsqueda vacía lista todos los movimientos, incluso los que no tienen nota.
+
+## Corrección de tarea 4 - Catálogo JSON
+
+Las categorías iniciales se cargan desde `app/src/main/assets/default_categories.json`.
+Cada entrada define un ID estable, un tipo (`INCOME` o `EXPENSE`) y nombres en inglés y español.
+Para agregar una categoría inicial, se agrega una entrada al JSON con un ID único.
+`DefaultCategoryLoader` lee y valida el catálogo, selecciona el nombre según el idioma del dispositivo y usa inglés como alternativa. `AppDatabase` inserta las
+categorías iniciales al crear la base de datos; al reabrirla no vuelve a insertarlas.
+
+## Tarea 6 - Persistencia local con Room
+
+Ahora los movimientos, las categorías y las metas quedan guardados en el dispositivo con Room, incluso al cerrar la app. Las categorías iniciales se cargan desde 
+el JSON solo cuando se crea la base de datos. Los movimientos siguen vinculados a sus categorías por ID.
+
+El registro, la edición y la eliminación siguen funcionando como antes, junto con los filtros y la búsqueda por nota. Una búsqueda vacía muestra todos los movimientos, 
+incluidos los que no tienen nota. También se mantienen las confirmaciones antes de actualizar o eliminar. Las listas y el balance se actualizan cuando cambian los datos. 
+Si un guardado falla, el formulario muestra un error y permanece abierto.
+
+### Pruebas
+
+`assembleDebug` y `testDebugUnitTest` terminaron correctamente. La prueba unitaria que ya tenía el proyecto es de ejemplo y no comprueba el CRUD. Luis probó manualmente 
+la versión actual en el emulador y reportó que las pruebas terminaron bien. Durante esas pruebas no se observaron excepciones fatales ni errores de SQLite o Room en los canales revisados de Logcat.
+
+### Lo que falta
+
+Todavía no se pueden registrar aportes a las metas, por eso su avance no cambia desde los movimientos. Tampoco hay un presupuesto configurable: la cifra de gastos mensuales se compara 
+con un promedio. Si más adelante cambia la estructura de la base de datos habrá que agregar una migración para conservar la información.
+
+El video sigue pendiente de grabación. Se agregará el enlace cuando esté listo.
+
 ## Alcance
 
 Este proyecto documenta la idea, las pantallas propuestas y los avances del desarrollo. La aplicación se desarrollará por etapas, comenzando por las funciones principales de registro, consulta y organización financiera.
-
-
-## Configuración del repositorio
-
-Se configuró una regla para proteger la rama main y solicitar una revisión antes de integrar cambios mediante Pull Request. Sin embargo, GitHub indica que esta regla no se aplica al repositorio privado con el plan actual de la organización. Por ese motivo, la protección automática de main queda pendiente de habilitar un plan compatible.
-
-![Aviso de GitHub: la regla de protección no se aplica con el plan actual](img/new%20rule%28cant%20use%29.png)

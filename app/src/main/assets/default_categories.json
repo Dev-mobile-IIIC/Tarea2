@@ -1,0 +1,37 @@
+[
+  {
+    "id": "default_income_salary",
+    "names": { "en": "Salary", "es": "Salario" },
+    "type": "INCOME"
+  },
+  {
+    "id": "default_income_other",
+    "names": { "en": "Other income", "es": "Otros ingresos" },
+    "type": "INCOME"
+  },
+  {
+    "id": "default_expense_food",
+    "names": { "en": "Food", "es": "Alimentación" },
+    "type": "EXPENSE"
+  },
+  {
+    "id": "default_expense_transport",
+    "names": { "en": "Transport", "es": "Transporte" },
+    "type": "EXPENSE"
+  },
+  {
+    "id": "default_expense_housing",
+    "names": { "en": "Housing", "es": "Vivienda" },
+    "type": "EXPENSE"
+  },
+  {
+    "id": "default_expense_health",
+    "names": { "en": "Health", "es": "Salud" },
+    "type": "EXPENSE"
+  },
+  {
+    "id": "default_expense_other",
+    "names": { "en": "Other expense", "es": "Otros gastos" },
+    "type": "EXPENSE"
+  }
+]
