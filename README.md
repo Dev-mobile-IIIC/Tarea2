@@ -63,8 +63,24 @@ Las vistas incluidas son:
 Las categorías iniciales se cargan desde `app/src/main/assets/default_categories.json`.
 Cada entrada define un ID estable, un tipo (`INCOME` o `EXPENSE`) y nombres en inglés y español.
 Para agregar una categoría inicial, se agrega una entrada al JSON con un ID único.
-`MyFiApplication` lee y valida el catálogo al crear el repositorio y selecciona el nombre según el idioma del dispositivo, con inglés como alternativa.
-El repositorio continúa trabajando en memoria. Los movimientos, las metas y las categorías personalizadas se pierden al finalizar el proceso de la aplicación.
+`DefaultCategoryLoader` lee y valida el catálogo, selecciona el nombre según el idioma del dispositivo y usa inglés como alternativa. `AppDatabase` inserta las categorías iniciales al crear la base de datos; al reabrirla no vuelve a insertarlas.
+
+## Tarea 6 — Persistencia local con Room
+
+- MyFi guarda categorías, movimientos y metas en una base de datos Room local. Los movimientos conservan el ID de su categoría; la relación se protege con una clave foránea. El repositorio y los ViewModels usan operaciones suspendidas y flujos para actualizar las pantallas sin bloquear el hilo principal.
+- Se conservan el CRUD de movimientos, categorías propias y metas, los filtros, la búsqueda de movimientos por nota —incluida la consulta vacía y los movimientos sin nota— y las confirmaciones para actualizar o eliminar.
+- Los formularios esperan la carga de las categorías y solo se cierran después de completar un guardado correcto. Si falla una operación de almacenamiento, muestran un mensaje de error.
+
+### Validación
+
+`assembleDebug` y `testDebugUnitTest` finalizaron correctamente. La prueba unitaria existente es de ejemplo y no valida el CRUD. El desarrollador informó que completó correctamente las pruebas manuales de la versión actual; esta revisión no repitió esos casos. Durante la observación de Logcat no aparecieron excepciones fatales ni errores de SQLite/Room en los canales vigilados.
+
+### Pendientes
+
+- No existe un flujo para registrar aportes a metas; el progreso continúa usando el monto actual guardado en cada meta.
+- El apartado de gastos mensuales compara el gasto con un promedio histórico; no existe un presupuesto real configurable.
+- Las futuras modificaciones del esquema Room necesitarán migraciones explícitas. No se configuró migración destructiva.
+- El video de entrega está pendiente de grabación. El enlace se añadirá cuando esté disponible.
 
 ## Alcance
 
