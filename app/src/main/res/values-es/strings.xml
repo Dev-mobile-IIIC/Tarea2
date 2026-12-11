@@ -109,4 +109,5 @@
     <string name="goal_name">Nombre de la meta</string>
     <string name="consider_essential_expenses">Considerar gastos esenciales</string>
     <string name="empty_value">—</string>
+    <string name="storage_operation_failed">No se pudieron guardar los cambios. Inténtalo de nuevo.</string>
 </resources>

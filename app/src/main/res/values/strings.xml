@@ -109,4 +109,5 @@
     <string name="goal_name">Goal name</string>
     <string name="consider_essential_expenses">Consider essential expenses</string>
     <string name="empty_value">—</string>
+    <string name="storage_operation_failed">Could not save your changes. Please try again.</string>
 </resources>
