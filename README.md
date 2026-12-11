@@ -58,6 +58,14 @@ Las vistas incluidas son:
 - El formulario permite registrar ingresos y gastos, consultar movimientos existentes, editar sus datos y eliminarlos.
 - La búsqueda filtra por nota y muestra la fecha y el monto de cada coincidencia. Una búsqueda vacía lista todos los movimientos, incluso los que no tienen nota.
 
+## Corrección de tarea 4 — Catálogo JSON
+
+Las categorías iniciales se cargan desde `app/src/main/assets/default_categories.json`.
+Cada entrada define un ID estable, un tipo (`INCOME` o `EXPENSE`) y nombres en inglés y español.
+Para agregar una categoría inicial, se agrega una entrada al JSON con un ID único.
+`MyFiApplication` lee y valida el catálogo al crear el repositorio y selecciona el nombre según el idioma del dispositivo, con inglés como alternativa.
+El repositorio continúa trabajando en memoria. Los movimientos, las metas y las categorías personalizadas se pierden al finalizar el proceso de la aplicación.
+
 ## Alcance
 
 Este proyecto documenta la idea, las pantallas propuestas y los avances del desarrollo. La aplicación se desarrollará por etapas, comenzando por las funciones principales de registro, consulta y organización financiera.

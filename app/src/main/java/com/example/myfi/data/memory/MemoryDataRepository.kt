@@ -7,22 +7,10 @@ import com.example.myfi.domain.model.Transaction
 import com.example.myfi.domain.repository.DataRepository
 import java.time.LocalDate
 
-class MemoryDataRepository : DataRepository {
-    private val categories = mutableListOf<Category>()
+class MemoryDataRepository(initialCategories: List<Category> = emptyList()) : DataRepository {
+    private val categories = initialCategories.toMutableList()
     private val transactions = mutableListOf<Transaction>()
     private val savingsGoals = mutableListOf<SavingsGoal>()
-
-    init {
-        categories += listOf(
-            Category("default_income_salary", "Salary", CategoryType.INCOME, true),
-            Category("default_income_other", "Other income", CategoryType.INCOME, true),
-            Category("default_expense_food", "Food", CategoryType.EXPENSE, true),
-            Category("default_expense_transport", "Transport", CategoryType.EXPENSE, true),
-            Category("default_expense_housing", "Housing", CategoryType.EXPENSE, true),
-            Category("default_expense_health", "Health", CategoryType.EXPENSE, true),
-            Category("default_expense_other", "Other expense", CategoryType.EXPENSE, true)
-        )
-    }
 
     override fun getCategories(): List<Category> = categories.toList()
     override fun getCategoryById(categoryId: String): Category? = categories.firstOrNull { it.id == categoryId }
